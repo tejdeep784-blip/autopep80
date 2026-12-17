@@ -1,0 +1,15 @@
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "autopep80"
+  namespace: "tej-ns"
+  labels:
+    app: "backend"
+spec:
+  ports:
+    - protocol: "TCP"
+      port: 80
+      targetPort: 4000
+  selector:
+    app: "k8s-node"
+  type: "LoadBalancer"
