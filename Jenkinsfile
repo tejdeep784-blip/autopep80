@@ -4,6 +4,7 @@ pipeline {
         stage('build') {
             steps {
                 sh '''
+                whoami
                 aws ecr get-login-password --region ap-southeast-1 | docker login --username AWS --password-stdin 845447182913.dkr.ecr.ap-southeast-1.amazonaws.com
                 docker build -t kubernetes-project .
                 docker tag kubernetes-project:latest 845447182913.dkr.ecr.ap-southeast-1.amazonaws.com/kubernetes-project:${BUILD_NUMBER}
